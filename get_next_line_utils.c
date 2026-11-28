@@ -6,7 +6,7 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 12:17:03 by joaocast          #+#    #+#             */
-/*   Updated: 2026/11/24 17:08:32 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:38:47 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	}
 	j = 0;
 	i = 0;
-	while (s1[i])
+	while (s1 && s1[i])
 	{
 		str[i] = s1[i];
 		i++;

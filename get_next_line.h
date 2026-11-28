@@ -6,7 +6,7 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 12:03:48 by joaocast          #+#    #+#             */
-/*   Updated: 2026/11/24 17:11:54 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/11/28 19:24:10 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,6 @@
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
-# endif
-
-# ifndef OPEN_MAX
-#  define OPEN_MAX 1024
 # endif
 
 # include <unistd.h>

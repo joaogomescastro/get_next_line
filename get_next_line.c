@@ -6,7 +6,7 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 11:49:14 by joaocast          #+#    #+#             */
-/*   Updated: 2026/11/24 16:55:18 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/11/28 19:38:30 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,24 +17,22 @@ char	*read_to_temp(int fd, char *temp)
 	char	*buf;
 	int		bytes;
 
+	if (ft_strchr(temp, '\n'))
+		return (temp);
 	buf = malloc(BUFFER_SIZE + 1);
 	if (!buf)
-	{
-		free(temp);
-		return (NULL);
-	}
+		return (free(temp), NULL);
+	buf[0] = '\0';
 	bytes = 1;
-	while (bytes > 0 && !ft_strchr(temp, '\n'))
+	while (bytes > 0 && !ft_strchr(buf, '\n'))
 	{
 		bytes = read(fd, buf, BUFFER_SIZE);
 		if (bytes == -1)
-		{
-			free(buf);
-			free(temp);
-			return (NULL);
-		}
+			return (free(buf), free(temp), NULL);
 		buf[bytes] = '\0';
 		temp = ft_strjoin(temp, buf);
+		if (!temp)
+			bytes = -1;
 	}
 	free(buf);
 	return (temp);
@@ -101,6 +99,42 @@ char	*get_next_line(int fd)
 	if (!temp)
 		return (NULL);
 	line = extract_line(temp);
+	if (!line)
+	{
+		free(temp);
+		temp = NULL;
+		return (NULL);
+	}
 	temp = save_rest(temp);
+	if (!temp && ft_strchr(line, '\n'))
+	{
+		free(line);
+		return (NULL);
+	}
 	return (line);
 }
+
+/*#include <fcntl.h>
+#include <stdio.h>
+#include "get_next_line_bonus.h"
+
+int	main(int argc, char **argv)
+{
+	int		fd;
+	char	*line;
+
+	if (argc != 2)
+		return (1);
+	fd = open(argv[1], O_RDONLY);
+	if (fd < 0)
+		return (1);
+	line = get_next_line(fd);
+	while (line)
+	{
+		printf("%s", line);
+		free(line);
+		line = get_next_line(fd);
+	}
+	close(fd);
+	return (0);
+}*/
